@@ -55,7 +55,7 @@ section{scroll-margin-top:80px}
 .hdr{position:sticky;top:0;z-index:40;background:var(--lemon);border-bottom:var(--b);transition:box-shadow .2s}
 .hdr.is-scrolled{box-shadow:0 4px 0 var(--ink)}
 .hdr__in{display:flex;align-items:center;gap:18px;min-height:72px}
-.logo{display:flex;flex-direction:column;text-decoration:none;line-height:1}
+.logo{display:flex;flex-direction:column;justify-content:center;min-height:48px;text-decoration:none;line-height:1}
 .logo b{font:800 26px/1 var(--display);letter-spacing:-.03em}
 .logo i{font:700 19px/1 var(--hand);font-style:normal;transform:rotate(-3deg);margin:2px 0 0 18px;color:var(--ink-soft)}
 .nav{margin-left:auto}
@@ -135,7 +135,7 @@ section{scroll-margin-top:80px}
 .add.done{background:var(--leaf);color:var(--ink)}
 .ship{margin:16px 0 0;font-weight:600;font-size:16px}
 .bar{height:12px;border:2px solid var(--ink);border-radius:999px;background:var(--paper);overflow:hidden;margin-top:8px}
-.bar i{display:block;height:100%;background:var(--pink);width:0;transition:width .35s ease;border-right:2px solid var(--ink)}
+.bar i{display:block;height:100%;background:var(--pink);transform:scaleX(0);transform-origin:left;transition:transform .35s cubic-bezier(.22,1,.36,1);border-right:2px solid var(--ink)}
 .bar.full i{background:var(--leaf)}
 details{border-top:2px dashed var(--ink);margin-top:22px}
 details+details{margin-top:0}
@@ -149,15 +149,15 @@ details p{font-size:16px;color:var(--ink-soft)}
 .nutri td:last-child{text-align:right;font-weight:700}
 
 /* why */
-.why{background:var(--white);border-block:var(--b);padding:100px 0}
+.why{background:var(--white);border-block:var(--b);padding:100px 0 150px}
 .why h2{max-width:15ch;margin-bottom:52px}
-.cards3{display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
+.cards3{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:28px;align-items:start}
 .wcard{border:var(--b);border-radius:var(--r);padding:30px 28px 34px;box-shadow:var(--sh)}
+.wcard:nth-child(1){padding:40px 36px 44px}
+.wcard:nth-child(1) h3{font-size:clamp(38px,4vw,52px)}
 .wcard:nth-child(1){background:var(--lemon);transform:rotate(-1.5deg)}
-.wcard:nth-child(2){background:var(--pink);transform:rotate(1.2deg) translateY(18px)}
-.wcard:nth-child(3){background:var(--leaf);transform:rotate(-.8deg)}
-.wcard .ic{width:64px;height:64px;border:var(--b);border-radius:18px;background:var(--white);display:grid;place-content:center;margin-bottom:20px}
-.wcard .ic svg{width:34px;height:34px}
+.wcard:nth-child(2){background:var(--pink);transform:rotate(1.6deg) translateY(56px)}
+.wcard:nth-child(3){background:var(--leaf);transform:rotate(-1deg) translateY(-12px)}
 .wcard h3{font-size:32px;margin-bottom:12px}
 .wcard p{margin:0;font-size:17px}
 
@@ -192,6 +192,10 @@ details p{font-size:16px;color:var(--ink-soft)}
 .wl .btn:hover{box-shadow:0 3px 0 #c7aa1c}
 .ok{display:none;font:700 28px/1.1 var(--hand);color:var(--lemon);margin-top:20px}
 .wl.sent{display:none}.wl.sent+.ok{display:block}
+.err{flex-basis:100%;margin:2px 0 0 12px;font-weight:700;font-size:16px;color:var(--pink)}
+.err:empty{display:none}
+.nl .err{color:var(--ink)}
+[aria-invalid="true"]{border-color:var(--pink)!important;box-shadow:0 0 0 3px var(--pink)}
 .myst{display:flex;justify-content:center;align-items:flex-end;gap:clamp(12px,2.4vw,26px)}
 .mcan{width:clamp(78px,10vw,118px);aspect-ratio:.52;border:3px dashed currentColor;border-radius:22px 22px 18px 18px;display:grid;place-content:center;font:800 clamp(48px,6vw,72px)/1 var(--display)}
 .mcan:nth-child(1){color:var(--lemon);transform:rotate(-6deg)}
@@ -237,7 +241,7 @@ details p{font-size:16px;color:var(--ink-soft)}
 .ftr__cols{display:grid;grid-template-columns:1fr 1fr 1fr 1.4fr;gap:32px}
 .ftr h3{font-size:22px;letter-spacing:-.02em;margin-bottom:14px}
 .ftr ul{list-style:none;margin:0;padding:0}
-.ftr li a,.ftr address a{display:inline-flex;align-items:center;min-height:40px;text-decoration:none;font-weight:600}
+.ftr li a,.ftr address a{display:inline-flex;align-items:center;min-height:44px;text-decoration:none;font-weight:600}
 .ftr li a:hover,.ftr address a:hover{text-decoration:underline;text-decoration-thickness:2px}
 .ftr address{font-style:normal;font-size:16px}
 .ftr address span{display:block;margin-top:6px}
@@ -248,12 +252,12 @@ details p{font-size:16px;color:var(--ink-soft)}
 .nl .ok{color:var(--ink);font-size:24px}
 .nl form.sent{display:none}.nl form.sent+.ok{display:block}
 .ftr__bot{display:flex;flex-wrap:wrap;align-items:center;gap:14px 26px;border-top:2px solid var(--ink);margin-top:56px;padding-top:24px;font-size:14px;font-weight:600}
-.ftr__bot a{text-decoration:none;min-height:32px;display:inline-flex;align-items:center}
+.ftr__bot a{text-decoration:none;min-height:44px;display:inline-flex;align-items:center}
 .ftr__bot a:hover{text-decoration:underline}
 .nix{display:inline-flex;align-items:center;gap:10px;background:var(--white);border:2px solid var(--ink);border-radius:999px;padding:6px 14px 6px 8px}
 .nix img{height:22px;width:auto}
 .pay{display:flex;gap:8px;margin-left:auto;flex-wrap:wrap}
-.pay span{border:2px solid var(--ink);border-radius:8px;background:var(--white);padding:4px 9px;font-size:12px;font-weight:800;letter-spacing:.02em}
+.pay span{border:2px solid var(--ink);border-radius:8px;background:var(--white);padding:4px 9px;font-size:14px;font-weight:800;letter-spacing:.02em}
 
 /* age gate */
 .gate{position:fixed;inset:0;z-index:100;background:rgba(20,48,31,.82);display:grid;place-items:center;padding:16px}
@@ -269,8 +273,8 @@ details p{font-size:16px;color:var(--ink-soft)}
 .gate__nix img{height:20px}
 
 /* toast */
-.toast{position:fixed;left:50%;bottom:22px;z-index:60;transform:translate(-50%,140%);background:var(--ink);color:var(--lemon);border-radius:999px;padding:14px 22px;font-weight:700;box-shadow:0 6px 0 var(--ink-deep);transition:transform .3s ease;max-width:calc(100% - 32px);text-align:center}
-.toast.show{transform:translate(-50%,0)}
+.toast{position:fixed;left:50%;bottom:22px;z-index:60;transform:translate(-50%,calc(100% + 40px));visibility:hidden;background:var(--ink);color:var(--lemon);border-radius:999px;padding:14px 22px;font-weight:700;box-shadow:0 6px 0 var(--ink-deep);transition:transform .3s cubic-bezier(.22,1,.36,1),visibility 0s .3s;max-width:calc(100% - 32px);text-align:center}
+.toast.show{transform:translate(-50%,0);visibility:visible;transition:transform .3s cubic-bezier(.22,1,.36,1)}
 
 /* responsive */
 @media (max-width:1000px){
@@ -278,7 +282,10 @@ details p{font-size:16px;color:var(--ink-soft)}
   .stage{max-width:440px}
   .faq h2{position:static}
   .cards3{grid-template-columns:1fr;gap:24px}
-  .wcard:nth-child(2){transform:rotate(1.2deg)}
+  .wcard:nth-child(2){transform:rotate(1.2deg);margin-left:28px}
+  .wcard:nth-child(1),.wcard:nth-child(3){margin-right:28px}
+  .wcard:nth-child(3){transform:rotate(-1deg)}
+  .why{padding-bottom:90px}
   .ig__row{grid-template-columns:repeat(3,1fr)}
   .ftr__cols{grid-template-columns:1fr 1fr}
   .b2b__box{grid-template-columns:1fr}
@@ -295,23 +302,31 @@ details p{font-size:16px;color:var(--ink-soft)}
 }
 @media (max-width:560px){
   body{font-size:17px}
-  .strip{font-size:12.5px}
+  .strip{font-size:14px}
   .strip span:nth-child(2){display:none}
   .logo b{font-size:22px}.logo i{font-size:17px}
   .cart{padding:0 14px}
   .cart .lbl{display:none}
-  .hero{padding:34px 0 96px}
+  .hero{padding:28px 0 96px}
+  .hero__grid{gap:0}
+  .hero__grid>div:first-child{display:contents}
+  .hero .note{order:1;justify-self:start}
+  .hero h1{order:2;margin-bottom:8px}
+  .stage{order:3;max-width:250px;margin:0 auto 14px}
+  .hero__intro{order:4}
+  .hero__cta{order:5;margin:22px 0 22px}
+  .hero .chips{order:6}
   .hero__cta .btn{width:100%}
-  .sticker{width:112px;height:112px}.sticker b{font-size:38px}.sticker span{font-size:12.5px;padding:0 10px}
+  .sticker{width:124px;height:124px}.sticker b{font-size:38px}.sticker span{font-size:14px;line-height:1.05;padding:0 8px}
   .paper{font-size:21px;padding:9px 13px}.paper small{font-size:17px}
   .marq__track span{font-size:24px}
   .shop{padding:72px 0 80px}
-  .stats{gap:8px}.stat{padding:12px 4px}.stat b{font-size:24px}.stat span{font-size:12px}
+  .stats{gap:8px}.stat{padding:12px 2px}.stat b{font-size:24px}.stat span{font-size:14px;letter-spacing:-.01em}
   .card{padding-top:34px}
   .buy{flex-direction:column;align-items:stretch}
   .qty{align-self:flex-start}
-  .pols{min-height:430px}
-  .pol{width:72%;padding:10px 10px 0}.pol figcaption{font-size:24px;padding:10px 0 12px}
+  .pols{min-height:600px}
+  .pol{width:66%;padding:10px 10px 0}.pol figcaption{font-size:24px;padding:10px 0 12px}
   .why,.story,.soon,.faq{padding:76px 0}
   .acc__btn{padding:14px 18px;font-size:17px}.acc__panel p{padding:0 18px 20px}
   .ig__row{grid-template-columns:repeat(2,1fr);gap:14px}
@@ -410,7 +425,7 @@ details p{font-size:16px;color:var(--ink-soft)}
           <div class="stats">
             <div class="stat"><b>8%</b><span>alcohol</span></div>
             <div class="stat"><b>0 g</b><span>suiker</span></div>
-            <div class="stat"><b>44</b><span>kcal / 100 ml</span></div>
+            <div class="stat"><b>44</b><span>kcal/100 ml</span></div>
           </div>
           <div class="buy">
             <div class="price" aria-live="polite">
@@ -454,17 +469,14 @@ details p{font-size:16px;color:var(--ink-soft)}
       <h2 id="whyH">Waarom je ’m nog een keer uit de koelkast pakt</h2>
       <div class="cards3">
         <article class="wcard">
-          <div class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="12" rx="8" ry="6"/><path d="M4 12c2-1 4-1 8 0s6 1 8 0M12 6v12"/></svg></div>
           <h3>Gewoon goed spul</h3>
           <p>Geen mierzoete bedoening, geen ingewikkeld verhaal. Een volle citroensmaak die makkelijk wegdrinkt zonder saai te worden.</p>
         </article>
         <article class="wcard">
-          <div class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div>
           <h3>Minder gedoe</h3>
           <p>8% betekent minder volume voor hetzelfde gevoel. Minder heen en weer naar de wc, meer tijd voor de avond zelf.</p>
         </article>
         <article class="wcard">
-          <div class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7"/><circle cx="7" cy="17.5" r="1.8"/><circle cx="17" cy="17.5" r="1.8"/></svg></div>
           <h3>Snel in huis</h3>
           <p>Een paar klikken, 1 tot 3 werkdagen wachten. Koud zetten, opentrekken, gaan. Legitimatie bij de hand bij de deur.</p>
         </article>
@@ -497,10 +509,11 @@ details p{font-size:16px;color:var(--ink-soft)}
         <span class="note">sst, geheimpje</span>
         <h2 id="soonH">Er staan er nog drie te trappelen.</h2>
         <p>Nieuwe smaken, zelfde WIJFENAAR-kick. Welke? Dat houden we nog even voor ons. Wil je het als eerste weten (en proeven)?</p>
-        <form class="wl" data-signup data-tag="waitlist-nieuwe-smaken">
+        <form class="wl" novalidate data-signup data-tag="waitlist-nieuwe-smaken">
           <label class="sr" for="wlMail">Je e-mailadres</label>
-          <input id="wlMail" type="email" name="email" placeholder="jij@voorbeeld.nl" autocomplete="email" required>
+          <input id="wlMail" type="email" name="email" placeholder="jij@voorbeeld.nl" autocomplete="email" required aria-describedby="wlMailErr">
           <button class="btn" type="submit">Zet me op de lijst</button>
+          <p class="err" id="wlMailErr" role="alert"></p>
         </form>
         <p class="ok" role="status">Top, je staat erop. Jij hoort het als eerste.</p>
       </div>
@@ -536,7 +549,7 @@ details p{font-size:16px;color:var(--ink-soft)}
         <a href="https://www.instagram.com/p/DeeHsclkRqc/" target="_blank" rel="noopener"><img src="img/ig-DeeHsclkRqc.jpg" width="640" height="640" alt="Oude foto van broer en zus als kinderen met het WIJFENAAR-logo" loading="lazy"></a>
         <a href="https://www.instagram.com/p/DdzUw7ckRxs/" target="_blank" rel="noopener"><img src="img/ig-DdzUw7ckRxs.jpg" width="327" height="327" alt="Vriendinnen met een Citroenknaller: die foto moet aesthetic zijn voor de slideshow" loading="lazy"></a>
         <a href="https://www.instagram.com/p/DdocJGxiIBI/" target="_blank" rel="noopener"><img src="img/ig-DdocJGxiIBI.jpg" width="640" height="640" alt="Grappige post: een WIJFENAAR-profiel in Hyves-stijl" loading="lazy"></a>
-        <a href="https://www.instagram.com/p/DeB-lxtiC5o/" target="_blank" rel="noopener"><img src="img/ig-DeB-lxtiC5o.jpg" width="480" height="640" alt="Diploma-uitreiking van Lars, met trotse zus in het publiek" loading="lazy"></a>
+        <a href="https://www.instagram.com/reel/DdRbAD7IWge/" target="_blank" rel="noopener"><img src="img/ig-DdRbAD7IWge.jpg" width="520" height="520" alt="Een Citroenknaller in de hand op een boot, zon op het water" loading="lazy"></a>
       </div>
       <a class="btn" href="https://instagram.com/wijfenaar" target="_blank" rel="noopener">Volg ons op Instagram <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
     </div>
@@ -570,10 +583,11 @@ details p{font-size:16px;color:var(--ink-soft)}
       <div class="nl">
         <h3>WI-WA-WIJFENAAR-post</h3>
         <p>Nieuwe smaken &amp; borrelnieuws, max 1× per maand.</p>
-        <form data-signup data-tag="newsletter">
+        <form novalidate data-signup data-tag="newsletter">
           <label class="sr" for="nlMail">Je e-mailadres</label>
-          <input id="nlMail" type="email" name="email" placeholder="jij@voorbeeld.nl" autocomplete="email" required>
+          <input id="nlMail" type="email" name="email" placeholder="jij@voorbeeld.nl" autocomplete="email" required aria-describedby="nlMailErr">
           <button class="btn" type="submit">Aanmelden</button>
+          <p class="err" id="nlMailErr" role="alert"></p>
         </form>
         <p class="ok" role="status">Je bent erbij. Proost!</p>
       </div>
@@ -592,7 +606,6 @@ details p{font-size:16px;color:var(--ink-soft)}
 <div class="gate" id="gate" role="dialog" aria-modal="true" aria-labelledby="gateH" hidden>
   <div class="gate__box">
     <img class="lg" src="img/logo.png" width="84" height="84" alt="WIJFENAAR">
-    <span class="note">even checken</span>
     <h2 id="gateH">Eerlijk zeggen… mag jij al proosten?</h2>
     <div class="gate__btns">
       <button class="btn" id="gateYes" type="button">Ja, ik ben 18+</button>
@@ -635,7 +648,7 @@ details p{font-size:16px;color:var(--ink-soft)}
     const left = FREE - cartTotal;
     $('#ship').textContent = left > 0 ? `Nog ${eur(left)} tot gratis verzending` : 'Gratis verzending, top!';
     $('#bar').classList.toggle('full', left <= 0);
-    $('#bar i').style.width = Math.min(100, cartTotal / FREE * 100) + '%';
+    $('#bar i').style.transform = `scaleX(${Math.min(1, cartTotal / FREE)})`;
     $('#cartCount').textContent = cart;
   };
   $('#minus').addEventListener('click', () => { if (qty > 1) { qty--; render(); } });
@@ -654,8 +667,17 @@ details p{font-size:16px;color:var(--ink-soft)}
   render();
 
   // signups (Shopify: /contact#customer form with contact[tags])
+  document.querySelectorAll('form[data-signup]').forEach(f => f.addEventListener('input', () => {
+    const err = f.querySelector('.err'); if (err.textContent) { err.textContent = ''; f.querySelector('input').setAttribute('aria-invalid','false'); }
+  }));
   document.querySelectorAll('form[data-signup]').forEach(f => f.addEventListener('submit', e => {
-    e.preventDefault(); if (!f.reportValidity()) return; f.classList.add('sent');
+    e.preventDefault();
+    const inp = f.querySelector('input[type=email]'), err = f.querySelector('.err');
+    const v = inp.value.trim();
+    const msg = !v ? 'Vul even je e-mailadres in.' : !inp.checkValidity() ? 'Dat e-mailadres klopt nog niet helemaal.' : '';
+    err.textContent = msg; inp.setAttribute('aria-invalid', msg ? 'true' : 'false');
+    if (msg) { inp.focus(); return; }
+    f.classList.add('sent');
   }));
 
   // FAQ: one open at a time
