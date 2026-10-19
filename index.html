@@ -1,0 +1,703 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>WIJFENAAR | Citroenknaller Super Hard Seltzer</title>
+<meta name="description" content="Citroenknaller: een bruisende citroen-seltzer van 8%. Geen suiker, geen poespas. Gemaakt door broer & zus in Amsterdam.">
+<link rel="icon" href="img/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Caveat:wght@700&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="img/can.png">
+<style>
+:root{
+  --lemon:#FFE04A; --paper:#FFF6CC; --ink:#14301F; --ink-soft:#3B5444;
+  --pink:#FF8FB1; --leaf:#CFE8C0; --white:#FFFFFF; --ink-deep:#0A1A10;
+  --b:3px solid var(--ink); --sh:8px 8px 0 var(--ink); --r:28px;
+  --display:"Bricolage Grotesque",system-ui,sans-serif;
+  --body:"Figtree",system-ui,sans-serif; --hand:"Caveat",cursive;
+  --wrap:1200px; --gut:clamp(16px,4vw,40px);
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font:500 18px/1.55 var(--body);overflow-x:hidden}
+img{max-width:100%;display:block}
+a{color:inherit}
+button,input{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px;border-radius:6px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.wrap{max-width:var(--wrap);margin:0 auto;padding:0 var(--gut)}
+h1,h2,h3{font-family:var(--display);font-weight:800;letter-spacing:-.035em;line-height:.92;margin:0}
+h2{font-size:clamp(40px,6.4vw,76px)}
+p{margin:0 0 1em}
+.note{font-family:var(--hand);font-size:clamp(24px,3vw,32px);line-height:1;display:inline-block;transform:rotate(-3deg);margin-bottom:14px;color:var(--ink)}
+section{scroll-margin-top:80px}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:56px;padding:0 26px;border:var(--b);border-radius:999px;
+  font:700 18px/1 var(--body);text-decoration:none;cursor:pointer;background:var(--ink);color:var(--lemon);
+  box-shadow:0 6px 0 var(--ink-deep);transition:transform .12s ease,box-shadow .12s ease}
+.btn:hover{transform:translateY(3px);box-shadow:0 3px 0 var(--ink-deep)}
+.btn:active{transform:translateY(6px);box-shadow:0 0 0 var(--ink-deep)}
+.btn--out{background:var(--white);color:var(--ink);box-shadow:0 6px 0 var(--ink)}
+.btn--out:hover{box-shadow:0 3px 0 var(--ink)}
+.btn--out:active{box-shadow:0 0 0 var(--ink)}
+.btn svg{width:20px;height:20px;flex:none}
+.chip{display:inline-flex;align-items:center;min-height:40px;padding:6px 16px;border:var(--b);border-radius:999px;background:var(--paper);font-weight:700;font-size:15px;white-space:nowrap}
+
+/* top strip */
+.strip{background:var(--ink);color:var(--lemon);font-weight:600;font-size:14px;text-align:center;padding:9px var(--gut)}
+.strip span+span::before{content:"·";margin:0 10px;opacity:.7}
+
+/* header */
+.hdr{position:sticky;top:0;z-index:40;background:var(--lemon);border-bottom:var(--b);transition:box-shadow .2s}
+.hdr.is-scrolled{box-shadow:0 4px 0 var(--ink)}
+.hdr__in{display:flex;align-items:center;gap:18px;min-height:72px}
+.logo{display:flex;flex-direction:column;text-decoration:none;line-height:1}
+.logo b{font:800 26px/1 var(--display);letter-spacing:-.03em}
+.logo i{font:700 19px/1 var(--hand);font-style:normal;transform:rotate(-3deg);margin:2px 0 0 18px;color:var(--ink-soft)}
+.nav{margin-left:auto}
+.nav ul{display:flex;gap:4px;list-style:none;margin:0;padding:0}
+.nav a{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border-radius:999px;font-weight:700;text-decoration:none;font-size:17px}
+.nav a:hover{background:var(--paper)}
+.cart{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 18px;border:var(--b);border-radius:999px;background:var(--white);font-weight:700;text-decoration:none;box-shadow:0 4px 0 var(--ink);transition:transform .12s,box-shadow .12s}
+.cart:hover{transform:translateY(2px);box-shadow:0 2px 0 var(--ink)}
+.cart svg{width:22px;height:22px}
+.cart.bump{animation:bump .4s ease}
+@keyframes bump{40%{transform:scale(1.12) rotate(-3deg)}}
+.burger{display:none;width:48px;height:48px;border:var(--b);border-radius:14px;background:var(--white);cursor:pointer;align-items:center;justify-content:center}
+.burger svg{width:24px;height:24px}
+
+/* hero */
+.hero{background:var(--lemon);position:relative;padding:56px 0 120px;overflow:hidden}
+.hero__grid{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center}
+.hero h1{font-size:clamp(64px,10.5vw,148px);line-height:.86;letter-spacing:-.045em;margin:6px 0 26px}
+.pit{display:inline-block;background:var(--pink);border:var(--b);border-radius:24px;padding:0 .14em .06em;transform:rotate(-3deg);box-shadow:6px 6px 0 var(--ink)}
+.hero__intro{font-size:clamp(18px,1.6vw,21px);max-width:31ch;color:var(--ink)}
+.hero__cta{display:flex;flex-wrap:wrap;gap:14px;margin:28px 0 26px}
+.chips{display:flex;flex-wrap:wrap;gap:10px}
+.stage{position:relative;aspect-ratio:1;max-width:520px;width:100%;margin:0 auto}
+.disc{position:absolute;inset:6%;border-radius:50%;background:var(--paper);border:var(--b)}
+.can{position:absolute;left:50%;top:50%;height:92%;width:auto;transform:translate(-50%,-50%) rotate(6deg);filter:drop-shadow(14px 18px 0 rgba(20,48,31,.9));animation:float 4.5s ease-in-out infinite}
+@keyframes float{0%,100%{transform:translate(-50%,-50%) rotate(6deg)}50%{transform:translate(-50%,-54%) rotate(4deg)}}
+.sticker{position:absolute;right:0;top:6%;width:148px;height:148px;border-radius:50%;background:var(--pink);border:var(--b);display:grid;place-content:center;text-align:center;box-shadow:6px 6px 0 var(--ink);animation:wobble 3.2s ease-in-out infinite;z-index:3}
+.sticker b{font:800 50px/.9 var(--display);letter-spacing:-.04em}
+.sticker span{font:700 15px/1.15 var(--body);padding:0 18px}
+@keyframes wobble{0%,100%{transform:rotate(8deg)}50%{transform:rotate(-6deg) scale(1.04)}}
+.paper{position:absolute;left:-2%;bottom:10%;background:var(--white);border:var(--b);border-radius:14px;padding:12px 18px;box-shadow:6px 6px 0 var(--ink);transform:rotate(-5deg);z-index:3;font-family:var(--hand);font-size:26px;line-height:1.05}
+.paper small{display:block;font-size:20px;color:var(--ink-soft)}
+.bubbles{position:absolute;inset:0;pointer-events:none}
+.bubbles i{position:absolute;bottom:-20px;width:var(--s);height:var(--s);border:2px solid var(--ink);border-radius:50%;opacity:.35;animation:rise var(--d) linear infinite;animation-delay:var(--w)}
+@keyframes rise{to{transform:translateY(-760px) translateX(var(--x));opacity:0}}
+.wave{position:absolute;left:0;right:0;bottom:-1px;width:100%;height:60px;display:block}
+
+/* marquee */
+.marq{background:var(--ink);color:var(--lemon);overflow:hidden;border-bottom:var(--b);padding:16px 0}
+.marq__track{display:flex;width:max-content;animation:marq 28s linear infinite}
+.marq__track span{display:inline-flex;align-items:center;gap:26px;padding-right:26px;font:800 30px/1 var(--display);letter-spacing:-.02em;white-space:nowrap}
+.marq svg{width:26px;height:26px;color:var(--pink)}
+@keyframes marq{to{transform:translateX(-50%)}}
+
+/* shop */
+.shop{padding:96px 0 110px}
+.shop__head{margin-bottom:44px}
+.shop__grid{display:grid;grid-template-columns:1.05fr .95fr;gap:44px;align-items:start}
+.gal{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.gal figure{margin:0;border:var(--b);border-radius:var(--r);overflow:hidden;background:var(--white)}
+.gal figure:first-child{grid-column:1/-1;aspect-ratio:4/3;box-shadow:var(--sh)}
+.gal figure:not(:first-child){aspect-ratio:1}
+.gal figure:nth-child(2){transform:rotate(-1.5deg)}
+.gal figure:nth-child(3){transform:rotate(1.5deg)}
+.gal img{width:100%;height:100%;object-fit:cover}
+.card{background:var(--white);border:var(--b);border-radius:var(--r);box-shadow:var(--sh);padding:clamp(22px,3vw,34px);position:relative}
+.card h3{font-size:clamp(38px,4.4vw,52px)}
+.card__sub{font-weight:600;color:var(--ink-soft);margin:8px 0 18px}
+.best{position:absolute;top:-20px;right:22px;transform:rotate(5deg);background:var(--leaf);font-family:var(--hand);font-size:24px;padding:4px 16px;border:var(--b);border-radius:999px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:20px 0 24px}
+.stat{border:var(--b);border-radius:18px;padding:12px 10px;text-align:center;background:var(--paper)}
+.stat:nth-child(2){background:var(--leaf)}
+.stat:nth-child(3){background:#FFE3EC}
+.stat b{display:block;font:800 30px/1 var(--display);letter-spacing:-.03em}
+.stat span{font-size:14px;font-weight:600;white-space:nowrap}
+.buy{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap;border-top:2px dashed var(--ink);padding-top:20px}
+.price b{display:block;font:800 46px/1 var(--display);letter-spacing:-.03em}
+.price span{display:block;font-weight:700;margin-top:6px}
+.price small{display:block;color:var(--ink-soft);font-size:15px}
+.qty{display:inline-flex;align-items:center;border:var(--b);border-radius:999px;background:var(--paper);overflow:hidden}
+.qty button{width:52px;height:52px;border:0;background:none;cursor:pointer;display:grid;place-content:center}
+.qty button:hover{background:var(--lemon)}
+.qty button:disabled{opacity:.35;cursor:not-allowed;background:none}
+.qty svg{width:20px;height:20px}
+.qty output{min-width:34px;text-align:center;font:800 22px/1 var(--display)}
+.add{width:100%;margin-top:22px;min-height:64px;font-size:20px}
+.add.done{background:var(--leaf);color:var(--ink)}
+.ship{margin:16px 0 0;font-weight:600;font-size:16px}
+.bar{height:12px;border:2px solid var(--ink);border-radius:999px;background:var(--paper);overflow:hidden;margin-top:8px}
+.bar i{display:block;height:100%;background:var(--pink);width:0;transition:width .35s ease;border-right:2px solid var(--ink)}
+.bar.full i{background:var(--leaf)}
+details{border-top:2px dashed var(--ink);margin-top:22px}
+details+details{margin-top:0}
+summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;min-height:56px;font-weight:700}
+summary::-webkit-details-marker{display:none}
+summary svg{width:22px;height:22px;transition:transform .2s}
+details[open] summary svg{transform:rotate(45deg)}
+details p{font-size:16px;color:var(--ink-soft)}
+.nutri{width:100%;border-collapse:collapse;font-size:15px;margin-bottom:16px}
+.nutri td{padding:7px 0;border-bottom:1px solid rgba(20,48,31,.2)}
+.nutri td:last-child{text-align:right;font-weight:700}
+
+/* why */
+.why{background:var(--white);border-block:var(--b);padding:100px 0}
+.why h2{max-width:15ch;margin-bottom:52px}
+.cards3{display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
+.wcard{border:var(--b);border-radius:var(--r);padding:30px 28px 34px;box-shadow:var(--sh)}
+.wcard:nth-child(1){background:var(--lemon);transform:rotate(-1.5deg)}
+.wcard:nth-child(2){background:var(--pink);transform:rotate(1.2deg) translateY(18px)}
+.wcard:nth-child(3){background:var(--leaf);transform:rotate(-.8deg)}
+.wcard .ic{width:64px;height:64px;border:var(--b);border-radius:18px;background:var(--white);display:grid;place-content:center;margin-bottom:20px}
+.wcard .ic svg{width:34px;height:34px}
+.wcard h3{font-size:32px;margin-bottom:12px}
+.wcard p{margin:0;font-size:17px}
+
+/* story */
+.story{padding:120px 0}
+.story__grid{display:grid;grid-template-columns:.95fr 1.05fr;gap:64px;align-items:center}
+.pols{position:relative;min-height:560px}
+.pol{position:absolute;background:var(--white);border:var(--b);padding:14px 14px 0;box-shadow:var(--sh);width:68%}
+.pol img{width:100%;height:auto;aspect-ratio:1;object-fit:cover;border:2px solid var(--ink)}
+.pol figcaption{font:700 30px/1 var(--hand);text-align:center;padding:14px 0 16px}
+.pol::before{content:"";position:absolute;top:-16px;left:50%;width:110px;height:32px;margin-left:-55px;background:var(--leaf);opacity:.92;border:2px solid var(--ink);transform:rotate(-4deg)}
+.pol--a{left:0;top:0;transform:rotate(-4deg)}
+.pol--b{right:0;bottom:0;transform:rotate(5deg)}
+.pol--b::before{background:var(--pink);transform:rotate(5deg)}
+.story h2{margin-bottom:26px}
+.story p{font-size:19px;max-width:44ch}
+.hl{display:inline-block;background:var(--lemon);border:var(--b);border-radius:16px;padding:10px 18px;transform:rotate(-1deg);box-shadow:5px 5px 0 var(--ink);font:800 clamp(24px,2.6vw,32px)/1.05 var(--display);letter-spacing:-.02em;margin:6px 0 26px}
+.sign{font:700 34px/1 var(--hand);transform:rotate(-3deg);display:inline-block;margin:6px 0 22px}
+.more{display:inline-flex;align-items:center;gap:8px;min-height:44px;font-weight:700;text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:6px}
+.more svg{width:20px;height:20px}
+
+/* soon */
+.soon{background:var(--ink);color:var(--paper);padding:110px 0;overflow:hidden}
+.soon .note{color:var(--lemon)}
+.soon h2{color:var(--lemon);max-width:13ch;margin-bottom:22px}
+.soon__grid{display:grid;grid-template-columns:1.1fr .9fr;gap:48px;align-items:center}
+.soon p{max-width:40ch;font-size:19px}
+.wl{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px;max-width:520px}
+.wl input{flex:1 1 240px;min-height:58px;border:3px solid var(--lemon);border-radius:999px;background:var(--paper);color:var(--ink);padding:0 22px;font-weight:600}
+.wl input::placeholder{color:var(--ink-soft)}
+.wl .btn{background:var(--lemon);color:var(--ink);border-color:var(--lemon);box-shadow:0 6px 0 #c7aa1c}
+.wl .btn:hover{box-shadow:0 3px 0 #c7aa1c}
+.ok{display:none;font:700 28px/1.1 var(--hand);color:var(--lemon);margin-top:20px}
+.wl.sent{display:none}.wl.sent+.ok{display:block}
+.myst{display:flex;justify-content:center;align-items:flex-end;gap:clamp(12px,2.4vw,26px)}
+.mcan{width:clamp(78px,10vw,118px);aspect-ratio:.52;border:3px dashed currentColor;border-radius:22px 22px 18px 18px;display:grid;place-content:center;font:800 clamp(48px,6vw,72px)/1 var(--display)}
+.mcan:nth-child(1){color:var(--lemon);transform:rotate(-6deg)}
+.mcan:nth-child(2){color:var(--pink);transform:translateY(-30px)}
+.mcan:nth-child(3){color:var(--leaf);transform:rotate(6deg)}
+
+/* b2b */
+.b2b{padding:110px 0 40px}
+.b2b__box{background:var(--pink);border:var(--b);border-radius:36px;box-shadow:10px 10px 0 var(--ink);padding:clamp(30px,5vw,60px);display:grid;grid-template-columns:1.3fr auto;gap:30px;align-items:center}
+.b2b__box h2{margin-bottom:18px}
+.b2b__box p{max-width:46ch;font-size:19px;margin:0}
+
+/* faq */
+.faq{padding:100px 0}
+.faq__grid{display:grid;grid-template-columns:.8fr 1.2fr;gap:56px;align-items:start}
+.faq h2{position:sticky;top:110px}
+.acc{border:var(--b);border-radius:var(--r);background:var(--white);box-shadow:var(--sh);overflow:hidden}
+.acc__item+.acc__item{border-top:2px solid var(--ink)}
+.acc__btn{width:100%;display:flex;justify-content:space-between;align-items:center;gap:16px;min-height:66px;padding:14px 24px;background:none;border:0;text-align:left;font-weight:700;font-size:18px;cursor:pointer}
+.acc__btn:hover{background:var(--paper)}
+.acc__btn svg{width:26px;height:26px;flex:none;transition:transform .25s;border:2px solid var(--ink);border-radius:50%;padding:3px}
+.acc__btn[aria-expanded="true"]{background:var(--lemon)}
+.acc__btn[aria-expanded="true"] svg{transform:rotate(45deg)}
+.acc__panel{display:grid;grid-template-rows:0fr;transition:grid-template-rows .3s ease}
+.acc__panel>div{overflow:hidden}
+.acc__panel p{padding:0 24px 22px;margin:0;color:var(--ink-soft)}
+.acc__item.open .acc__panel{grid-template-rows:1fr}
+
+/* insta */
+.ig{padding:40px 0 110px;text-align:center}
+.ig__head{display:flex;justify-content:center;align-items:baseline;gap:16px;flex-wrap:wrap;margin-bottom:46px}
+.ig__head .note{margin:0}
+.ig__row{display:grid;grid-template-columns:repeat(6,1fr);gap:16px;margin-bottom:46px}
+.ig__row a{display:block;border:var(--b);border-radius:20px;overflow:hidden;aspect-ratio:1;box-shadow:5px 5px 0 var(--ink);transition:transform .2s}
+.ig__row a:nth-child(odd){transform:rotate(-2deg)}
+.ig__row a:nth-child(even){transform:rotate(2deg) translateY(10px)}
+.ig__row a:hover{transform:rotate(0) scale(1.04)}
+.ig__row img{width:100%;height:100%;object-fit:cover}
+
+/* footer */
+.ftr{background:var(--lemon);border-top:var(--b);padding:80px 0 30px}
+.ftr__big{font-size:clamp(52px,10vw,150px);line-height:.85;letter-spacing:-.05em;margin-bottom:60px}
+.ftr__cols{display:grid;grid-template-columns:1fr 1fr 1fr 1.4fr;gap:32px}
+.ftr h3{font-size:22px;letter-spacing:-.02em;margin-bottom:14px}
+.ftr ul{list-style:none;margin:0;padding:0}
+.ftr li a,.ftr address a{display:inline-flex;align-items:center;min-height:40px;text-decoration:none;font-weight:600}
+.ftr li a:hover,.ftr address a:hover{text-decoration:underline;text-decoration-thickness:2px}
+.ftr address{font-style:normal;font-size:16px}
+.ftr address span{display:block;margin-top:6px}
+.nl p{font-size:16px;margin-bottom:12px}
+.nl form{display:flex;gap:10px;flex-wrap:wrap}
+.nl input{flex:1 1 180px;min-height:52px;border:var(--b);border-radius:999px;background:var(--white);padding:0 18px;font-weight:600}
+.nl .btn{min-height:52px;padding:0 20px;font-size:16px}
+.nl .ok{color:var(--ink);font-size:24px}
+.nl form.sent{display:none}.nl form.sent+.ok{display:block}
+.ftr__bot{display:flex;flex-wrap:wrap;align-items:center;gap:14px 26px;border-top:2px solid var(--ink);margin-top:56px;padding-top:24px;font-size:14px;font-weight:600}
+.ftr__bot a{text-decoration:none;min-height:32px;display:inline-flex;align-items:center}
+.ftr__bot a:hover{text-decoration:underline}
+.nix{display:inline-flex;align-items:center;gap:10px;background:var(--white);border:2px solid var(--ink);border-radius:999px;padding:6px 14px 6px 8px}
+.nix img{height:22px;width:auto}
+.pay{display:flex;gap:8px;margin-left:auto;flex-wrap:wrap}
+.pay span{border:2px solid var(--ink);border-radius:8px;background:var(--white);padding:4px 9px;font-size:12px;font-weight:800;letter-spacing:.02em}
+
+/* age gate */
+.gate{position:fixed;inset:0;z-index:100;background:rgba(20,48,31,.82);display:grid;place-items:center;padding:16px}
+.gate[hidden]{display:none}
+.gate__box{background:var(--lemon);border:var(--b);border-radius:32px;box-shadow:10px 10px 0 var(--ink-deep);max-width:480px;width:100%;padding:38px 30px 32px;text-align:center;position:relative}
+.gate__box img.lg{width:84px;margin:0 auto 10px}
+.gate h2{font-size:clamp(34px,6vw,44px);margin:6px 0 24px}
+.gate__btns{display:flex;flex-direction:column;gap:14px}
+.gate__no{display:none}
+.gate.declined .gate__btns{display:none}
+.gate.declined .gate__no{display:block;font-size:19px;font-weight:600}
+.gate__nix{display:flex;justify-content:center;align-items:center;gap:8px;margin-top:22px;font-size:14px;font-weight:600}
+.gate__nix img{height:20px}
+
+/* toast */
+.toast{position:fixed;left:50%;bottom:22px;z-index:60;transform:translate(-50%,140%);background:var(--ink);color:var(--lemon);border-radius:999px;padding:14px 22px;font-weight:700;box-shadow:0 6px 0 var(--ink-deep);transition:transform .3s ease;max-width:calc(100% - 32px);text-align:center}
+.toast.show{transform:translate(-50%,0)}
+
+/* responsive */
+@media (max-width:1000px){
+  .hero__grid,.shop__grid,.story__grid,.soon__grid,.faq__grid{grid-template-columns:1fr}
+  .stage{max-width:440px}
+  .faq h2{position:static}
+  .cards3{grid-template-columns:1fr;gap:24px}
+  .wcard:nth-child(2){transform:rotate(1.2deg)}
+  .ig__row{grid-template-columns:repeat(3,1fr)}
+  .ftr__cols{grid-template-columns:1fr 1fr}
+  .b2b__box{grid-template-columns:1fr}
+  .pols{max-width:520px;width:100%;margin:0 auto}
+}
+@media (max-width:820px){
+  .burger{display:inline-flex}
+  .nav{position:absolute;left:0;right:0;top:100%;background:var(--lemon);border-bottom:var(--b);margin:0;
+    clip-path:inset(0 0 100% 0);visibility:hidden;transition:clip-path .3s ease,visibility 0s .3s}
+  .nav.open{clip-path:inset(0 0 0 0);visibility:visible;transition:clip-path .3s ease}
+  .nav ul{flex-direction:column;padding:10px var(--gut) 18px}
+  .nav a{font-size:24px;font-family:var(--display);font-weight:800;min-height:56px;width:100%}
+  .cart{margin-left:auto}
+}
+@media (max-width:560px){
+  body{font-size:17px}
+  .strip{font-size:12.5px}
+  .strip span:nth-child(2){display:none}
+  .logo b{font-size:22px}.logo i{font-size:17px}
+  .cart{padding:0 14px}
+  .cart .lbl{display:none}
+  .hero{padding:34px 0 96px}
+  .hero__cta .btn{width:100%}
+  .sticker{width:112px;height:112px}.sticker b{font-size:38px}.sticker span{font-size:12.5px;padding:0 10px}
+  .paper{font-size:21px;padding:9px 13px}.paper small{font-size:17px}
+  .marq__track span{font-size:24px}
+  .shop{padding:72px 0 80px}
+  .stats{gap:8px}.stat{padding:12px 4px}.stat b{font-size:24px}.stat span{font-size:12px}
+  .card{padding-top:34px}
+  .buy{flex-direction:column;align-items:stretch}
+  .qty{align-self:flex-start}
+  .pols{min-height:430px}
+  .pol{width:72%;padding:10px 10px 0}.pol figcaption{font-size:24px;padding:10px 0 12px}
+  .why,.story,.soon,.faq{padding:76px 0}
+  .acc__btn{padding:14px 18px;font-size:17px}.acc__panel p{padding:0 18px 20px}
+  .ig__row{grid-template-columns:repeat(2,1fr);gap:14px}
+  .ftr__cols{grid-template-columns:1fr}
+  .pay{margin-left:0}
+  .b2b__box .btn{width:100%}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+  .bubbles{display:none}
+}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="i-minus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12h14"/></symbol>
+  <symbol id="i-bag" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 8h14l-1.2 12H6.2z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></symbol>
+  <symbol id="i-spark" viewBox="0 0 24 24" fill="currentColor"><path d="M12 1.5l2.2 7 7.3-.2-6 4.2 2.4 7-5.9-4.4-5.9 4.4 2.4-7-6-4.2 7.3.2z"/></symbol>
+</svg>
+
+<div class="strip"><span>Gratis verzending vanaf €100</span><span>Proosten mag vanaf 18 jaar</span><span>NIX18</span></div>
+
+<header class="hdr" id="hdr">
+  <div class="wrap hdr__in">
+    <a class="logo" href="#top" aria-label="WIJFENAAR, naar boven"><b>WIJFENAAR</b><i>likeuren &amp; dranken</i></a>
+    <nav class="nav" id="nav" aria-label="Hoofdmenu">
+      <ul>
+        <li><a href="#shop">Shop</a></li>
+        <li><a href="#verhaal">Ons verhaal</a></li>
+        <li><a href="#b2b">Voor horeca</a></li>
+        <li><a href="#faq">Vragen</a></li>
+      </ul>
+    </nav>
+    <a class="cart" id="cartBtn" href="#shop"><svg aria-hidden="true"><use href="#i-bag"/></svg><span><span class="lbl">Mandje </span>(<span id="cartCount">0</span>)</span><span class="sr"> items in je mandje</span></a>
+    <button class="burger" id="burger" aria-expanded="false" aria-controls="nav" aria-label="Menu openen">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero" aria-labelledby="h1">
+    <div class="bubbles" aria-hidden="true">
+      <i style="--s:14px;--d:9s;--w:0s;--x:20px;left:8%"></i><i style="--s:9px;--d:7s;--w:2s;--x:-14px;left:22%"></i>
+      <i style="--s:18px;--d:11s;--w:4s;--x:10px;left:41%"></i><i style="--s:10px;--d:8s;--w:1s;--x:-20px;left:58%"></i>
+      <i style="--s:13px;--d:10s;--w:5s;--x:16px;left:72%"></i><i style="--s:8px;--d:6.5s;--w:3s;--x:-8px;left:88%"></i>
+      <i style="--s:11px;--d:9.5s;--w:6s;--x:12px;left:50%"></i>
+    </div>
+    <div class="wrap hero__grid">
+      <div>
+        <span class="note">psst… gemaakt door broer &amp; zus</span>
+        <h1 id="h1">Net wat meer <span class="pit">pit.</span></h1>
+        <p class="hero__intro">Een bruisende citroen-seltzer van 8%. Geen suiker, geen poespas. Bedacht aan onze keukentafel, gemaakt voor die van jou.</p>
+        <div class="hero__cta">
+          <a class="btn" href="#shop">Pak een tray van 12 <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+          <a class="btn btn--out" href="#verhaal">Hoe het begon</a>
+        </div>
+        <div class="chips">
+          <span class="chip">8% alcohol</span><span class="chip">0% suiker</span><span class="chip">44 kcal per 100 ml</span><span class="chip">ijskoud het lekkerst</span>
+        </div>
+      </div>
+      <div class="stage">
+        <div class="disc" aria-hidden="true"></div>
+        <img class="can" src="img/can.png" width="266" height="700" alt="Blikje Citroenknaller Super Hard Seltzer van WIJFENAAR">
+        <div class="sticker" aria-hidden="true"><b>8%</b><span>niet 6,9%. oeps.</span></div>
+        <p class="paper">“dit klopt.”<small>broer &amp; zus</small></p>
+      </div>
+    </div>
+    <svg class="wave" viewBox="0 0 1440 60" preserveAspectRatio="none" aria-hidden="true"><path d="M0 30 C 120 0 240 0 360 30 S 600 60 720 30 960 0 1080 30 1320 60 1440 30 V60 H0z" fill="#14301F"/></svg>
+  </section>
+
+  <div class="marq" aria-label="vol karakter, doordrinkbaar, geen suiker, voor elk moment, minder wc, meer avond">
+    <div class="marq__track" aria-hidden="true">
+      <span>vol karakter <svg><use href="#i-spark"/></svg> doordrinkbaar <svg><use href="#i-spark"/></svg> geen suiker <svg><use href="#i-spark"/></svg> voor elk moment <svg><use href="#i-spark"/></svg> minder wc, meer avond <svg><use href="#i-spark"/></svg></span>
+      <span>vol karakter <svg><use href="#i-spark"/></svg> doordrinkbaar <svg><use href="#i-spark"/></svg> geen suiker <svg><use href="#i-spark"/></svg> voor elk moment <svg><use href="#i-spark"/></svg> minder wc, meer avond <svg><use href="#i-spark"/></svg></span>
+    </div>
+  </div>
+
+  <section class="shop" id="shop" aria-labelledby="shopH">
+    <div class="wrap">
+      <div class="shop__head"><span class="note">onze eerste knaller</span><h2 id="shopH">Klein blikje. Groot karakter.</h2></div>
+      <div class="shop__grid">
+        <div class="gal">
+          <figure><img src="img/shop-party.jpg" width="1400" height="1050" alt="Twee vrienden met een blikje Citroenknaller in de hand op een feestje" loading="lazy"></figure>
+          <figure><img src="img/shop-tray.jpg" width="675" height="900" alt="Een tray Citroenknaller op een terrastafel aan een Amsterdamse gracht" loading="lazy"></figure>
+          <figure><img src="img/shop-toast.jpg" width="675" height="900" alt="Drie vriendinnen proosten met Citroenknaller bij zonsondergang aan het water" loading="lazy"></figure>
+        </div>
+        <div class="card">
+          <span class="best">bestseller (ook de enige)</span>
+          <h3>Citroenknaller</h3>
+          <p class="card__sub">Super Hard Seltzer · 8% · tray van 12</p>
+          <p>Frisse citroen, flink wat bruis en een stevige afdronk. Niet te zoet, niet te lomp. Fris genoeg voor een zonnig terras, sterk genoeg voor een lange avond.</p>
+          <div class="stats">
+            <div class="stat"><b>8%</b><span>alcohol</span></div>
+            <div class="stat"><b>0 g</b><span>suiker</span></div>
+            <div class="stat"><b>44</b><span>kcal / 100 ml</span></div>
+          </div>
+          <div class="buy">
+            <div class="price" aria-live="polite">
+              <b id="price">€29,95</b>
+              <span id="trays">1 tray · 12 blikjes</span>
+              <small>excl. €1,80 statiegeld per tray</small>
+            </div>
+            <div class="qty" role="group" aria-label="Aantal trays">
+              <button type="button" id="minus" aria-label="Eén tray minder" disabled><svg aria-hidden="true"><use href="#i-minus"/></svg></button>
+              <output id="qty" aria-live="polite">1</output>
+              <button type="button" id="plus" aria-label="Eén tray meer"><svg aria-hidden="true"><use href="#i-plus"/></svg></button>
+            </div>
+          </div>
+          <button class="btn add" id="add" type="button">In m'n mandje, graag</button>
+          <p class="ship" id="ship" aria-live="polite">Nog €70,05 tot gratis verzending</p>
+          <div class="bar" id="bar" aria-hidden="true"><i></i></div>
+          <details>
+            <summary>Ingrediënten <svg aria-hidden="true"><use href="#i-plus"/></svg></summary>
+            <p>Koolzuurhoudend water, alcohol, natuurlijk citroenaroma, citroenzuur monohydraat (E330), zoetstof: steviolglycosiden.</p>
+          </details>
+          <details>
+            <summary>Voedingswaarde per 100 ml <svg aria-hidden="true"><use href="#i-plus"/></svg></summary>
+            <table class="nutri">
+              <tr><td>Energie</td><td>183 kJ / 44 kcal</td></tr>
+              <tr><td>Vetten</td><td>0 g</td></tr>
+              <tr><td>waarvan verzadigde vetzuren</td><td>0 g</td></tr>
+              <tr><td>Koolhydraten</td><td>0 g</td></tr>
+              <tr><td>waarvan suikers</td><td>0 g</td></tr>
+              <tr><td>Vezels</td><td>0 g</td></tr>
+              <tr><td>Eiwitten</td><td>0 g</td></tr>
+              <tr><td>Zout</td><td>0 g</td></tr>
+            </table>
+          </details>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="why" aria-labelledby="whyH">
+    <div class="wrap">
+      <h2 id="whyH">Waarom je ’m nog een keer uit de koelkast pakt</h2>
+      <div class="cards3">
+        <article class="wcard">
+          <div class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="12" rx="8" ry="6"/><path d="M4 12c2-1 4-1 8 0s6 1 8 0M12 6v12"/></svg></div>
+          <h3>Gewoon goed spul</h3>
+          <p>Geen mierzoete bedoening, geen ingewikkeld verhaal. Een volle citroensmaak die makkelijk wegdrinkt zonder saai te worden.</p>
+        </article>
+        <article class="wcard">
+          <div class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div>
+          <h3>Minder gedoe</h3>
+          <p>8% betekent minder volume voor hetzelfde gevoel. Minder heen en weer naar de wc, meer tijd voor de avond zelf.</p>
+        </article>
+        <article class="wcard">
+          <div class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7"/><circle cx="7" cy="17.5" r="1.8"/><circle cx="17" cy="17.5" r="1.8"/></svg></div>
+          <h3>Snel in huis</h3>
+          <p>Een paar klikken, 1 tot 3 werkdagen wachten. Koud zetten, opentrekken, gaan. Legitimatie bij de hand bij de deur.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="story" id="verhaal" aria-labelledby="storyH">
+    <div class="wrap story__grid">
+      <div class="pols">
+        <figure class="pol pol--a"><img src="img/story-kids.jpg" width="640" height="640" alt="Broer en zus als kinderen, wang aan wang" loading="lazy"><figcaption>waar het begon ♥</figcaption></figure>
+        <figure class="pol pol--b"><img src="img/story-founders.jpg" width="900" height="676" alt="Lars en zijn zus heffen een blikje Citroenknaller voor een bakstenen muur" loading="lazy"><figcaption>proefronde #47</figcaption></figure>
+      </div>
+      <div>
+        <span class="note">ons verhaal</span>
+        <h2 id="storyH">Ontstaan aan de keukentafel</h2>
+        <p>Broer en zus, dorst in de kop en een goed idee op tafel. We zochten een drankje met nét wat meer pit, zonder dat het meteen zwaar voelt.</p>
+        <p>Dus: proberen, mixen, proeven. We dachten heel slim bezig te zijn met een 6,9% seltzer. Tot we na vier blikken praatten alsof we een halve kroegentocht verder waren.</p>
+        <span class="hl">Bleek 8% te zijn. (Te) lekker.</span>
+        <p>We maken wat we zelf graag drinken: eerlijk, eigenzinnig en net even anders. En we blijven het beter maken.</p>
+        <span class="sign">Proost! Lars &amp; [naam zus]</span><br>
+        <a class="more" href="https://www.wijfenaar.nl/pages/over-ons">Meer over ons <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="soon" aria-labelledby="soonH">
+    <div class="wrap soon__grid">
+      <div>
+        <span class="note">sst, geheimpje</span>
+        <h2 id="soonH">Er staan er nog drie te trappelen.</h2>
+        <p>Nieuwe smaken, zelfde WIJFENAAR-kick. Welke? Dat houden we nog even voor ons. Wil je het als eerste weten (en proeven)?</p>
+        <form class="wl" data-signup data-tag="waitlist-nieuwe-smaken">
+          <label class="sr" for="wlMail">Je e-mailadres</label>
+          <input id="wlMail" type="email" name="email" placeholder="jij@voorbeeld.nl" autocomplete="email" required>
+          <button class="btn" type="submit">Zet me op de lijst</button>
+        </form>
+        <p class="ok" role="status">Top, je staat erop. Jij hoort het als eerste.</p>
+      </div>
+      <div class="myst" aria-hidden="true"><div class="mcan">?</div><div class="mcan">?</div><div class="mcan">?</div></div>
+    </div>
+  </section>
+
+  <section class="b2b" id="b2b" aria-labelledby="b2bH">
+    <div class="wrap">
+      <div class="b2b__box">
+        <div>
+          <h2 id="b2bH">Citroenknaller op jouw kaart?</h2>
+          <p>Cafés, strandtenten, slijterijen, festivals: WIJFENAAR is gemaakt om gedeeld te worden. Laten we even sparren over wat er kan.</p>
+        </div>
+        <a class="btn" href="https://www.wijfenaar.nl/pages/b2b">Even sparren <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="faq" id="faq" aria-labelledby="faqH">
+    <div class="wrap faq__grid">
+      <div><span class="note">goeie vraag</span><h2 id="faqH">Vragen? Wij hebben antwoorden.</h2></div>
+      <div class="acc" id="acc"></div>
+    </div>
+  </section>
+
+  <section class="ig" aria-labelledby="igH">
+    <div class="wrap">
+      <div class="ig__head"><h2 id="igH">Volg de knallers</h2><span class="note">@wijfenaar</span></div>
+      <div class="ig__row">
+        <a href="https://www.instagram.com/p/Dc_62S5kYbg/" target="_blank" rel="noopener"><img src="img/ig-Dc_62S5kYbg.jpg" width="640" height="640" alt="Drie vriendinnen lachen in de zon aan het water" loading="lazy"></a>
+        <a href="https://www.instagram.com/p/DdZQVDqiCno/" target="_blank" rel="noopener"><img src="img/ig-DdZQVDqiCno.jpg" width="640" height="640" alt="Post: Zin in iets fris, maar dan met ballen? boven de Amsterdamse skyline" loading="lazy"></a>
+        <a href="https://www.instagram.com/p/DeeHsclkRqc/" target="_blank" rel="noopener"><img src="img/ig-DeeHsclkRqc.jpg" width="640" height="640" alt="Oude foto van broer en zus als kinderen met het WIJFENAAR-logo" loading="lazy"></a>
+        <a href="https://www.instagram.com/p/DdzUw7ckRxs/" target="_blank" rel="noopener"><img src="img/ig-DdzUw7ckRxs.jpg" width="327" height="327" alt="Vriendinnen met een Citroenknaller: die foto moet aesthetic zijn voor de slideshow" loading="lazy"></a>
+        <a href="https://www.instagram.com/p/DdocJGxiIBI/" target="_blank" rel="noopener"><img src="img/ig-DdocJGxiIBI.jpg" width="640" height="640" alt="Grappige post: een WIJFENAAR-profiel in Hyves-stijl" loading="lazy"></a>
+        <a href="https://www.instagram.com/p/DeB-lxtiC5o/" target="_blank" rel="noopener"><img src="img/ig-DeB-lxtiC5o.jpg" width="480" height="640" alt="Diploma-uitreiking van Lars, met trotse zus in het publiek" loading="lazy"></a>
+      </div>
+      <a class="btn" href="https://instagram.com/wijfenaar" target="_blank" rel="noopener">Volg ons op Instagram <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+    </div>
+  </section>
+</main>
+
+<footer class="ftr">
+  <div class="wrap">
+    <p class="ftr__big" style="font-family:var(--display);font-weight:800">Eén blik zegt genoeg.</p>
+    <div class="ftr__cols">
+      <div>
+        <h3>Zeg hoi</h3>
+        <address>
+          <a href="mailto:info@wijfenaar.nl">info@wijfenaar.nl</a><br>
+          <a href="tel:+31644621171">+31 6 44621171</a>
+          <span>Keurenplein 41, Box D0292<br>1069 CD Amsterdam</span>
+        </address>
+      </div>
+      <div>
+        <h3>Rondkijken</h3>
+        <ul><li><a href="#shop">Shop</a></li><li><a href="#verhaal">Ons verhaal</a></li><li><a href="#b2b">Voor horeca</a></li><li><a href="#faq">Vragen</a></li></ul>
+      </div>
+      <div>
+        <h3>Volg de knallers</h3>
+        <ul>
+          <li><a href="https://instagram.com/wijfenaar" target="_blank" rel="noopener">Instagram</a></li>
+          <li><a href="https://www.tiktok.com/@wijfenaar" target="_blank" rel="noopener">TikTok</a></li>
+          <li><a href="https://facebook.com/wijfenaar" target="_blank" rel="noopener">Facebook</a></li>
+        </ul>
+      </div>
+      <div class="nl">
+        <h3>WI-WA-WIJFENAAR-post</h3>
+        <p>Nieuwe smaken &amp; borrelnieuws, max 1× per maand.</p>
+        <form data-signup data-tag="newsletter">
+          <label class="sr" for="nlMail">Je e-mailadres</label>
+          <input id="nlMail" type="email" name="email" placeholder="jij@voorbeeld.nl" autocomplete="email" required>
+          <button class="btn" type="submit">Aanmelden</button>
+        </form>
+        <p class="ok" role="status">Je bent erbij. Proost!</p>
+      </div>
+    </div>
+    <div class="ftr__bot">
+      <span class="nix"><img src="img/nix18.png" width="81" height="22" alt="NIX18">geniet, maar met mate</span>
+      <span>© 2026 WIJFENAAR Likeuren &amp; Dranken</span>
+      <a href="https://www.wijfenaar.nl/policies/privacy-policy">Privacybeleid</a>
+      <a href="https://www.wijfenaar.nl/policies/terms-of-service">Algemene voorwaarden</a>
+      <a href="https://www.wijfenaar.nl/policies/contact-information">Contactgegevens</a>
+      <div class="pay" aria-label="Betaalmethoden: iDEAL, Visa, Mastercard, Apple Pay, Google Pay"><span>iDEAL</span><span>VISA</span><span>Mastercard</span><span>Apple Pay</span><span>G Pay</span></div>
+    </div>
+  </div>
+</footer>
+
+<div class="gate" id="gate" role="dialog" aria-modal="true" aria-labelledby="gateH" hidden>
+  <div class="gate__box">
+    <img class="lg" src="img/logo.png" width="84" height="84" alt="WIJFENAAR">
+    <span class="note">even checken</span>
+    <h2 id="gateH">Eerlijk zeggen… mag jij al proosten?</h2>
+    <div class="gate__btns">
+      <button class="btn" id="gateYes" type="button">Ja, ik ben 18+</button>
+      <button class="btn btn--out" id="gateNo" type="button">Nope, nog niet</button>
+    </div>
+    <p class="gate__no" role="status">Goed dat je eerlijk bent. Kom gezellig terug als je mag proosten. Tot dan!</p>
+    <div class="gate__nix"><img src="img/nix18.png" width="74" height="20" alt="">geniet, maar met mate</div>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(() => {
+  const $ = s => document.querySelector(s);
+  const store = {
+    get(k){ try { return localStorage.getItem(k) } catch(e){ return null } },
+    set(k,v){ try { localStorage.setItem(k,v) } catch(e){} }
+  };
+  const PRICE = 29.95, FREE = 100;
+  const eur = n => '€' + n.toFixed(2).replace('.', ',');
+
+  // header shadow + mobile menu
+  const hdr = $('#hdr'), nav = $('#nav'), burger = $('#burger');
+  addEventListener('scroll', () => hdr.classList.toggle('is-scrolled', scrollY > 8), {passive:true});
+  const setMenu = open => { nav.classList.toggle('open', open); burger.setAttribute('aria-expanded', open); burger.setAttribute('aria-label', open ? 'Menu sluiten' : 'Menu openen'); };
+  burger.addEventListener('click', () => setMenu(!nav.classList.contains('open')));
+  nav.addEventListener('click', e => { if (e.target.closest('a')) setMenu(false); });
+  addEventListener('keydown', e => { if (e.key === 'Escape') setMenu(false); });
+
+  // product card
+  let qty = 1, cart = parseInt(store.get('wf_cart') || '0', 10) || 0;
+  const render = () => {
+    const total = PRICE * qty;
+    $('#qty').textContent = qty;
+    $('#price').textContent = eur(total);
+    $('#trays').textContent = `${qty} ${qty === 1 ? 'tray' : 'trays'} · ${qty * 12} blikjes`;
+    $('#minus').disabled = qty <= 1;
+    const cartTotal = PRICE * (cart + qty);
+    const left = FREE - cartTotal;
+    $('#ship').textContent = left > 0 ? `Nog ${eur(left)} tot gratis verzending` : 'Gratis verzending, top!';
+    $('#bar').classList.toggle('full', left <= 0);
+    $('#bar i').style.width = Math.min(100, cartTotal / FREE * 100) + '%';
+    $('#cartCount').textContent = cart;
+  };
+  $('#minus').addEventListener('click', () => { if (qty > 1) { qty--; render(); } });
+  $('#plus').addEventListener('click', () => { if (qty < 20) { qty++; render(); } });
+
+  const toast = msg => { const t = $('#toast'); t.textContent = msg; t.classList.add('show'); clearTimeout(toast.t); toast.t = setTimeout(() => t.classList.remove('show'), 2600); };
+  // Shopify: replace with fetch('/cart/add.js', {method:'POST', body: JSON.stringify({id: 54102180462934, quantity: qty})})
+  $('#add').addEventListener('click', () => {
+    cart += qty; store.set('wf_cart', cart);
+    const b = $('#add'); b.textContent = 'Zit erin!'; b.classList.add('done');
+    const c = $('#cartBtn'); c.classList.remove('bump'); void c.offsetWidth; c.classList.add('bump');
+    toast(`${qty} ${qty === 1 ? 'tray' : 'trays'} in je mandje. Proost!`);
+    qty = 1; render();
+    setTimeout(() => { b.textContent = "In m'n mandje, graag"; b.classList.remove('done'); }, 1800);
+  });
+  render();
+
+  // signups (Shopify: /contact#customer form with contact[tags])
+  document.querySelectorAll('form[data-signup]').forEach(f => f.addEventListener('submit', e => {
+    e.preventDefault(); if (!f.reportValidity()) return; f.classList.add('sent');
+  }));
+
+  // FAQ: one open at a time
+  const faqs = [
+    ['Wat is een Super Hard Seltzer eigenlijk?', 'Bruiswater, natuurlijke citroensmaak en een stevige slok alcohol (8%). Geen suiker, geen onzin. Gewoon lekker.'],
+    ['Zitten er toegevoegde suikers in?', 'Nee. We zoeten met een vleugje stevia, dus 0 gram suiker en maar 44 kcal per 100 ml.'],
+    ['Wanneer heb ik mijn blikjes in huis?', 'Meestal binnen 1 tot 3 werkdagen. Omdat er alcohol in zit, checkt de bezorger je leeftijd. Hou je ID dus bij de hand.'],
+    ['Wat zijn de verzendkosten?', 'Vanaf €100 verzenden we gratis. Daaronder betaal je €8,95. We pakken alles met zorg in.'],
+    ['Hoe kan ik betalen?', 'Met iDEAL, creditcard, Apple Pay of Google Pay. Kies wat bij je past.'],
+    ['Kan ik mijn bestelling annuleren?', 'Nog niet verzonden? Stuur ons even een berichtje. Al onderweg? Dan zoeken we samen een oplossing.'],
+    ['Ik heb geen bevestiging ontvangen.', 'Check even je spam. Nog niks? Mail info@wijfenaar.nl, dan zoeken we het met alle liefde voor je uit.'],
+    ['Ik ben fan! Waar kan ik dat kwijt?', 'Heerlijk. Laat een review achter of deel het op Instagram of TikTok en tag @wijfenaar. Daar worden we echt blij van.']
+  ];
+  const acc = $('#acc');
+  acc.innerHTML = faqs.map(([q,a],i) => `
+    <div class="acc__item">
+      <h3 style="font:inherit;letter-spacing:0;line-height:inherit"><button class="acc__btn" id="fq${i}" aria-expanded="false" aria-controls="fa${i}">${q}<svg aria-hidden="true"><use href="#i-plus"/></svg></button></h3>
+      <div class="acc__panel" id="fa${i}" role="region" aria-labelledby="fq${i}"><div><p>${a}</p></div></div>
+    </div>`).join('');
+  acc.addEventListener('click', e => {
+    const btn = e.target.closest('.acc__btn'); if (!btn) return;
+    const open = btn.getAttribute('aria-expanded') === 'true';
+    acc.querySelectorAll('.acc__btn').forEach(b => { b.setAttribute('aria-expanded','false'); b.closest('.acc__item').classList.remove('open'); });
+    if (!open) { btn.setAttribute('aria-expanded','true'); btn.closest('.acc__item').classList.add('open'); }
+  });
+
+  // age gate
+  const gate = $('#gate');
+  if (store.get('wf_age') !== 'yes') {
+    gate.hidden = false; document.body.style.overflow = 'hidden';
+    setTimeout(() => $('#gateYes').focus(), 50);
+  }
+  $('#gateYes').addEventListener('click', () => { store.set('wf_age','yes'); gate.hidden = true; document.body.style.overflow = ''; });
+  $('#gateNo').addEventListener('click', () => gate.classList.add('declined'));
+  gate.addEventListener('keydown', e => {
+    if (e.key !== 'Tab') return;
+    const f = [...gate.querySelectorAll('button')].filter(b => b.offsetParent);
+    if (!f.length) { e.preventDefault(); return; }
+    if (e.shiftKey && document.activeElement === f[0]) { e.preventDefault(); f[f.length-1].focus(); }
+    else if (!e.shiftKey && document.activeElement === f[f.length-1]) { e.preventDefault(); f[0].focus(); }
+  });
+})();
+</script>
+</body>
+</html>
